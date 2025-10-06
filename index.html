@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EERO Global — International Shipping & Logistics</title>
+  <meta name="description" content="EERO Global — reliable international shipping solutions (air, sea, ro-ro, customs, door-to-door) from the USA to Nigeria & West Africa." />
+  <link rel="icon" href="https://via.placeholder.com/32/212F3D/ffffff?text=E" />
+  <style>
+    /* ------------------ Reset & Base ------------------ */
+    :root{
+      --accent:#FFCC00;
+      --brand:#212F3D;
+      --brand-dark:#1A242F;
+      --card:#ffffffcc;
+      --maxW:1200px;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 10px 30px rgba(2,6,23,0.08);
+      --radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    /* prevent accidental horizontal scroll when we do full-bleed sections */
+    body{overflow-x:hidden}
+    body{
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:#17202a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxW);margin:0 auto;padding:0 20px}
+/* ------------------ Top Bar ------------------ */
+.top-bar {
+  background:#f0f4f8;
+  color:#264653;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  font-size:0.95rem
+}
+.top-bar a {
+  color:var(--brand);
+  font-weight:600
+}
+/* header base (transparent over hero) */
+header#site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent;
+  z-index: 1200;
+  box-shadow: none;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  transition: background 220ms ease, box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease, opacity 220ms ease;
+  will-change: background, box-shadow, transform, opacity;
+}
+
+/* sticky state (appears once header scrolls past top) */
+header#site-header.sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(3,7,18,0.92);
+  box-shadow: 0 6px 22px rgba(2,6,23,0.28);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* header content adjustments */
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 16px 60px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* compact when sticky */
+header#site-header.sticky .header-content {
+  padding: 10px 36px;
+}
+
+/* logo shrink */
+header#site-header .logo img {
+  width: 85px;
+  height: auto;
+  transition: width 200ms ease;
+}
+header#site-header.sticky .logo img {
+  width: 85px;
+}
+
+/* nav link underline and spacing (unchanged) */
+nav ul { display:flex; gap:24px; list-style:none; align-items:center; }
+nav a {
+  font-weight:600;
+  font-size:0.96rem;
+  padding:10px 8px;
+  border-radius:6px;
+  transition: color 180ms ease, transform 180ms ease;
+  color:#fff;
+  position: relative;
+  letter-spacing:0.3px;
+}
+nav a::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:4px;
+  width:0;
+  height:2px;
+  background:var(--accent);
+  border-radius:999px;
+  transform:translateX(-50%);
+  transition:width 220ms ease;
+}
+nav a:hover::after, nav a:focus::after { width:60%; }
+
+/* CTA */
+.cta-quote {
+  background:var(--brand);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:999px;
+  font-weight:700;
+  transition:transform 160ms ease, box-shadow 160ms ease;
+  box-shadow:0 6px 16px rgba(0,0,0,0.12);
+}
+header#site-header.sticky .cta-quote { padding:8px 14px; }
+
+/* spacer to avoid layout jump */
+.header-spacer { height:0; transition:height 200ms ease; }
+.header-spacer.active { height:68px; } /* adjust if your sticky header height differs */
+
+/* small sentinel (invisible) — no styling needed but keep it accessible-hidden */
+#header-sentinel { width:1px; height:1px; position:relative; top:0; left:0; pointer-events:none; opacity:0; }
+
+/* ------------------ Hero Slider ------------------ */
+.hero-slider {
+  position:relative;
+  height:62vh;
+  min-height:420px;
+  overflow:hidden;
+  border-bottom-left-radius:20px;
+  border-bottom-right-radius:20px;
+}
+.slide {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+}
+.slide::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(3,7,18,0.55) 10%, rgba(3,7,18,0.15) 45%, rgba(3,7,18,0.55) 90%);
+  pointer-events:none
+}
+.slide-content {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  padding:40px
+}
+.slide-text {
+  max-width:55%;
+  color:#fff;
+  text-shadow:0 6px 18px rgba(2,6,23,0.6)
+}
+.slide-text h1 {
+  font-size:2.6rem;
+  margin-bottom:12px;
+  line-height:1.02
+}
+.slide-text p {
+  font-size:1.05rem;
+  margin-bottom:18px;
+  opacity:0.95
+}
+.slide-button {
+  display:inline-block;
+  background:var(--accent);
+  color:var(--brand);
+  padding:12px 22px;
+  border-radius:999px;
+  font-weight:700;
+  transition:background 0.3s ease, transform 0.3s ease
+}
+.slide-button:hover {
+  background:#e6b800;
+  transform:translateY(-2px)
+}
+.slide-button:focus {
+  outline:3px solid rgba(255,204,0,0.2)
+}
+.slide-image {
+  width:38%;
+  border-radius:12px;
+  box-shadow:0 20px 40px rgba(2,6,23,0.35);
+  max-height:320px;
+  object-fit:cover
+}
+.slide[aria-hidden="true"] {
+  opacity:0;
+  pointer-events:none;
+  transform:scale(.997);
+  transition:all .9s ease
+}
+.slide[aria-hidden="false"] {
+  opacity:1;
+  pointer-events:auto;
+  transform:none;
+  transition:all .9s ease
+}
+
+/* dots */
+.dots {
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:18px;
+  display:flex;
+  gap:8px;
+  z-index:30
+}
+.dot {
+  width:12px;
+  height:12px;
+  border-radius:999px;
+  background:#fff;
+  opacity:.5;
+  box-shadow:0 4px 10px rgba(2,6,23,0.12);
+  cursor:pointer
+}
+.dot[aria-pressed="true"] {
+  opacity:1;
+  transform:scale(1.15)
+}
+
+/* particles (decorative) */
+#particles {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none
+}
+.particle {
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.35);
+  mix-blend-mode:soft-light
+}
+
+    /* ------------------ Services ------------------ */
+    .services{padding:84px 0;background:#f8f9fa}
+    .services h2{text-align:center;color:var(--brand);font-size:2.2rem;margin-bottom:34px}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+    .service-item{perspective:1000px;height:360px}
+    .service-inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+    .service-item:hover .service-inner{transform:rotateY(180deg)}
+    .service-front,.service-back{position:absolute;inset:0;border-radius:12px;padding:28px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+    .service-front{background:linear-gradient(180deg,#fff,#f8fcff)}
+    .service-back{background:linear-gradient(90deg,var(--brand),var(--brand-dark));color:#fff;transform:rotateY(180deg)}
+    .service-icon{width:2.6em;height:2.6em;margin-bottom:12px;fill:var(--brand)}
+    .service-front h3{color:var(--brand);margin-bottom:8px}
+    .service-button{display:inline-block;background:var(--accent);color:var(--brand);padding:10px 16px;border-radius:999px;font-weight:700;margin-top:12px;transition:background 0.3s ease, transform 0.3s ease}
+    .service-button:hover{background:#e6b800;transform:translateY(-2px)}
+
+    /* ------------------ Testimonials ------------------ */
+    .testimonials{padding:70px 0;background:#fff;text-align:center}
+    .testimonials h2{color:var(--brand);font-size:2rem;margin-bottom:28px}
+    .testimonial-carousel{max-width:900px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+    .testimonial-track{display:flex;transition:transform .6s ease}
+    .testimonial{min-width:100%;padding:34px;background:linear-gradient(135deg,#f5f7fa,#c3cfe2)}
+    .testimonial blockquote{font-style:italic;margin-bottom:14px}
+
+        /* About Section - Simple fade-in with subtle animation, expanded with timeline */
+        .about {
+            padding: 100px 0;
+            background: white;
+            text-align: center;
+        }
+        .about h2 {
+            color: var(--brand);
+            font-size: 3em;
+            margin-bottom: 30px;
+            animation: fadeInScale 1s ease-out;
+        }
+        .about p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: #ddd;
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .timeline-content {
+            width: 45%;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: slideInFromSide 1s ease-out forwards;
+        }
+        .timeline-item:nth-child(odd) .timeline-content {
+            animation-delay: 0.2s;
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            animation-delay: 0.4s;
+        }
+        .timeline-year {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-dark);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        @keyframes slideInFromSide {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        /* Keyframe Animations - Creative enhancements */
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes slideUpFade {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    /* ------------------ Why Choose / Section ------------------ */
+    .section-content{display:flex;gap:28px;align-items:center;padding:70px 0}
+    .section-image{flex:1;border-radius:12px;max-width:48%;box-shadow:var(--shadow);height:auto}
+    .section-text{flex:1}
+    .section-text h2{color:var(--brand);font-size:1.8rem;margin-bottom:12px}
+    .section-button{display:inline-block;background:var(--brand);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;transition:background 0.3s ease, transform 0.3s ease}
+    .section-button:hover{background:var(--brand-dark);transform:translateY(-2px)}
+
+    /* ------------------ Blog ------------------ */
+    .blog{padding:64px 0;background:#fff}
+    .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .blog-card{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:#f8f9fa}
+    .blog-image{height:180px;background-size:cover;background-position:center}
+    .blog-content{padding:16px}
+
+    /* ------------------ Tracking Simulation ------------------ */
+    .tracking{padding:54px 0;background:#f8fdf9}
+    .tracking-form{max-width:720px;margin:0 auto;padding:22px;background:linear-gradient(180deg,#fff,#f7fff7);border-radius:12px;box-shadow:var(--shadow);display:grid;gap:12px}
+    .tracking-row{display:flex;gap:10px}
+    .tracking-row input{flex:1;padding:12px;border-radius:10px;border:1px solid #e6f0ea}
+    .track-button{background:var(--brand);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;transition:background 0.3s ease, transform 0.3s ease}
+    .track-button:hover{background:var(--brand-dark);transform:translateY(-2px)}
+    .progress-bar{height:10px;background:#e6efe6;border-radius:999px;overflow:hidden}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#00c853,#008000);width:0;transition:width 1.6s ease}
+    .tracking-form.active .progress-fill{width:100%}
+
+   
+    /* ------------------ Utilities & Responsive ------------------ */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* ------------------ Full-bleed helper: make certain .container children span the full viewport ------------------ */
+    /*
+      Explanation: the layout keeps your element inside the HTML structure but visually makes it span the full browser width.
+      We target direct children of .container to keep the rule specific and avoid surprising other components.
+    */
+    .container > .promo-banner,
+    .container > .section-content {
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      width: 100vw;
+      max-width: 100vw;
+      box-sizing: border-box;
+      padding-left: 20px; /* keeps some breathing room consistent with .container padding */
+      padding-right: 20px;
+      z-index: 0;
+    }
+.promo-banner {
+    width: 100vw; /* full width of viewport */
+    max-width: 100%; /* prevent it from shrinking */
+    background: linear-gradient(90deg, var(--brand), var(--brand-dark));
+    border-radius: 0; /* remove rounded corners if you want full bleed */
+    padding: 24px 48px; /* extra side padding so content doesn’t hug edges */
+    margin: 48px 0;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+    /* increase the left column for the promo so the right area feels wider */
+    .promo-left{
+      flex:0 0 260px;
+      position:relative;
+      z-index:1;
+    }
+    .promo-left img{width:100%;height:160px;object-fit:cover;border-radius:10px;box-shadow:0 6px 20px rgba(2,6,23,0.15)}
+
+    /* give the static section (why-choose-us) more visual weight — make the image a bit larger */
+    .section-image{max-width:58%;}
+
+    @media (max-width:900px){
+      .slide-text{max-width:60%}
+      .slide-image{display:none}
+      .section-content{flex-direction:column}
+      .section-image{max-width:100%;}
+      .section-image{order:-1}
+      .section-content{padding-left:20px;padding-right:20px}
+      .timeline::before{left:20px}
+      .timeline-year{left:20%;transform:none}
+    }
+    @media (max-width:600px){
+      nav ul{display:none}
+      .cta-quote{display:none}
+      .slide-text h1{font-size:1.6rem}
+      .slide-text p{font-size:.98rem}
+      .hero-slider{height:56vh}
+      .stat-number{font-size:1.8rem}
+    }
+
+    /* --------- Promo banner & stats (original rules kept; some values overridden above for full-bleed) --------- */
+    .promo-banner{
+      background:linear-gradient(90deg,var(--brand),var(--brand-dark));
+      border-radius:12px;
+      padding:24px;
+      margin:48px 0;
+      display:flex;
+      align-items:center;
+      gap:24px;
+      box-shadow:0 12px 32px rgba(2,6,23,0.1);
+      position:relative;
+      overflow:hidden;
+      transition:transform 0.3s ease;
+    }
+    .promo-banner:hover{transform:translateY(-4px)}
+    .promo-banner::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(255,255,255,0.1),rgba(255,255,255,0));pointer-events:none}
+    .promo-right{flex:1;color:#fff;padding-right:20px}
+    .promo-right h3{margin:0 0 12px;font-size:1.4rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px}
+    .promo-right p{margin:0 0 16px;color:rgba(255,255,255,0.9);font-size:1rem;line-height:1.6}
+    .promo-cta{display:inline-flex;align-items:center;background:var(--accent);color:var(--brand);padding:12px 20px;border-radius:999px;font-weight:700;transition:background 0.3s ease, transform 0.3s ease}
+    .promo-cta:hover{background:#e6b800;transform:translateY(-2px)}
+
+   .stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* slightly wider blocks */
+    gap: 32px; /* more breathing space */
+    justify-content: center;
+    
+    margin: 40px auto 60px; 
+    padding: 40px 30px; /* bigger padding so stats don’t touch edges */
+    max-width: 1200px; /* keeps it centered and tidy */
+    
+    background: linear-gradient(180deg, #fff, #f8fcff);
+    border-radius: 16px; 
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+}
+
+.stat-item {
+    padding: 32px 24px; /* more balance inside cards */
+    border-radius: 12px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-6px); /* more visible lift */
+    box-shadow: 0 16px 36px rgba(2, 6, 23, 0.14);
+}
+
+.stat-number {
+    font-size: 2.6rem; /* larger numbers */
+    font-weight: 900;
+    color: var(--brand);
+    display: block;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+    /* ------------------ CTA background-only (kept but refined) ------------------ */
+    .cta-bg-section{display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:10px;padding:20px;background:#f8fcff;box-shadow:0 8px 20px rgba(2,6,23,0.04);margin:28px 0}
+    .cta-bg-left h3{margin:0 0 6px 0;font-size:1.05rem;color:var(--brand);font-weight:800}
+    .ship-now{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;background:var(--accent);color:var(--brand);font-weight:800;box-shadow:0 8px 18px rgba(2,6,23,0.12)}
+
+  /* New styles for menu toggle - fixed alignment */
+  .menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    color: #fff;
+    cursor: pointer;
+    z-index: 1300;
+    background: none;
+    border: none;
+    padding: 5px;
+  }
+  .menu-close {
+    display: none;
+    font-size: 1.8rem;
+    color: #fff;
+    cursor: pointer;
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    z-index: 1301;
+  }
+  nav ul {
+    transition: transform 0.3s ease-in-out;
+  }
+  nav ul.active {
+    transform: translateX(0);
+  }
+
+    /* Phone media query - refined for better alignment and timeline/services */
+    @media (min-width: 321px) and (max-width: 540px) {
+      .container {
+        padding: 0 15px;
+      }
+      .top-bar {
+        flex-direction: column;
+        text-align: center;
+        padding: 8px 15px;
+        font-size: 0.85rem;
+        gap: 5px;
+      }
+      .top-bar .top-right {
+        margin-top: 0;
+      }
+      header#site-header .header-content {
+        padding: 12px 15px;
+        gap: 10px;
+      }
+      header#site-header.sticky .header-content {
+        padding: 8px 15px;
+      }
+      .logo img {
+        width: 60px;
+      }
+      header#site-header.sticky .logo img {
+        width: 50px;
+      }
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+      nav ul {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 280px;
+        max-width: 80vw;
+        height: 100vh;
+        background: var(--brand-dark);
+        padding: 80px 20px 20px;
+        gap: 20px;
+        align-items: flex-start;
+        transform: translateX(100%);
+        z-index: 1200;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+      }
+      nav ul.active {
+        transform: translateX(0);
+      }
+      .menu-close {
+        display: block;
+      }
+      .cta-quote {
+        display: none;
+      }
+    
+      .dots {
+        bottom: 10px;
+        gap: 6px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+      }
+      .services {
+        padding: 50px 0;
+      }
+      .services h2 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .service-item {
+        height: 320px;
+        perspective: none;
+      }
+      .service-inner {
+        perspective: none;
+        transform-style: flat;
+        transition: none;
+      }
+      .service-item:hover .service-inner {
+        transform: none;
+      }
+      .service-front, .service-back {
+        position: relative;
+        backface-visibility: visible;
+        transform: none;
+        height: auto;
+        padding: 20px;
+      }
+      .service-back {
+        margin-top: 10px;
+        background: linear-gradient(90deg, var(--brand), var(--brand-dark));
+        color: #fff;
+      }
+      .service-icon {
+        width: 2em;
+        height: 2em;
+      }
+      .testimonials {
+        padding: 50px 0;
+      }
+      .testimonials h2 {
+        font-size: 1.6rem;
+      }
+      .testimonial-carousel {
+        max-width: 100%;
+      }
+      .testimonial {
+        padding: 20px;
+      }
+      .about {
+        padding: 60px 0;
+      }
+      .about h2 {
+        font-size: 2rem;
+      }
+      .about p {
+        font-size: 1rem;
+        padding: 0 15px;
+      }
+      .timeline {
+        max-width: 100%;
+        padding: 0 15px;
+      }
+      .timeline::before {
+        left: 20px;
+        width: 3px;
+        background: #ddd;
+      }
+      .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 40px;
+        padding-left: 40px;
+        position: relative;
+      }
+      .timeline-item:nth-child(even) {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .timeline-content {
+        width: 100%;
+        margin: 0;
+        padding: 15px;
+        margin-top: 10px;
+      }
+      .timeline-year {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform: none;
+        background: var(--brand-dark);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 0.9rem;
+      }
+      .section-content {
+        flex-direction: column;
+        padding: 40px 0;
+        gap: 20px;
+      }
+      .section-image {
+        max-width: 100%;
+        order: -1;
+      }
+      .section-text {
+        text-align: center;
+      }
+      .section-text h2 {
+        font-size: 1.5rem;
+      }
+      .blog {
+        padding: 40px 0;
+      }
+      .blog h2 {
+        font-size: 1.6rem;
+      }
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      .blog-image {
+        height: 150px;
+      }
+      .tracking {
+        padding: 40px 0;
+      }
+      .tracking-form {
+        max-width: 100%;
+        padding: 15px;
+      }
+      .tracking-row {
+        flex-direction: column;
+      }
+      .promo-banner {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+      }
+      .promo-left {
+        flex: 0 0 auto;
+        width: 100%;
+      }
+      .promo-left img {
+        height: 150px;
+      }
+      .promo-right h3 {
+        font-size: 1.2rem;
+      }
+      .promo-right p {
+        font-size: 0.9rem;
+      }
+      .stats-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 30px 15px;
+      }
+      .stat-item {
+        padding: 20px;
+      }
+      .stat-number {
+        font-size: 2rem;
+      }
+      .cta-bg-section {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+      .cta-bg-left h3 {
+        font-size: 1rem;
+      }
+      .ship-now {
+        width: 100%;
+        text-align: center;
+      }
+      .eg-footer {
+        padding: 30px 15px;
+      }
+      .eg-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .eg-col {
+        text-align: center;
+      }
+      .eg-form {
+        flex-direction: column;
+      }
+      .eg-form button {
+        width: 100%;
+      }
+      .socials {
+        justify-content: center;
+      }
+      .eg-legal {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+    }
+/* --------- STRONG FIX: phones 321px–540px (place last) --------- */
+@media (min-width: 321px) and (max-width: 540px) {
+  .promo-banner {
+    position: relative !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;               /* do not clip children */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 48px 14px !important;              /* big vertical padding */
+    min-height: 70vh !important;                /* makes banner much taller */
+    width: 100vw !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    background-clip: border-box !important;
+  }
+
+  /* remove any decorative overlay that could sit above content */
+  .promo-banner::before,
+  .promo-banner::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* image container: tall but responsive */
+  .promo-left {
+    width: 100% !important;
+    max-width: 460px !important;
+    margin: 0 auto 16px !important;
+    overflow: visible !important;
+    height: min(48vh, 420px) !important;        /* responsive tall container */
+    display: block !important;
+    position: relative !important;
+    z-index: 20 !important;
+  }
+
+  /* make the image fill that container without distortion */
+  .promo-left img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;                    /* fill the .promo-left height */
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25) !important;
+    position: relative !important;
+    z-index: 30 !important;
+  }
+
+  /* text area — flexible so CTA can be pushed to the bottom */
+  .promo-right {
+    width: 100% !important;
+    padding: 0 12px !important;
+    color: #fff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    z-index: 25 !important;
+  }
+
+  .promo-right h3 { font-size: 1.25rem !important; margin: 12px 0 8px !important; }
+  .promo-right p  { font-size: 1.05rem !important; margin: 0 0 12px !important; line-height: 1.55 !important; }
+
+  /* CTA pinned to bottom of the banner */
+  .promo-cta {
+    margin-top: auto !important;                /* pushes CTA down */
+    margin-bottom: 12px !important;
+    width: calc(100% - 24px) !important;
+    max-width: 420px !important;
+    padding: 16px 18px !important;
+    border-radius: 14px !important;
+    z-index: 40 !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+/* --------- About + Timeline: phones only (321px–540px) --------- */
+@media (min-width: 321px) and (max-width: 540px) {
+  .about {
+    padding: 60px 16px;          /* less padding for smaller screens */
+  }
+  .about h2 {
+    font-size: 2rem;             /* scale down heading */
+    margin-bottom: 20px;
+  }
+  .about p {
+    font-size: 1rem;             /* smaller body text */
+    margin-bottom: 30px;
+    padding: 0 8px;
+  }
+
+  .timeline {
+    max-width: 100%;
+    padding: 0 8px;
+  }
+  .timeline::before {
+    left: 8px;                   /* move line to left edge */
+  }
+
+  .timeline-item {
+    flex-direction: column !important; /* stack vertically */
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding-left: 24px;          /* spacing for line + year badge */
+  }
+
+  .timeline-content {
+    width: 100% !important;      /* full width cards */
+    margin-top: 40px;            /* spacing from year badge */
+  }
+
+  .timeline-year {
+    left: 0;                     /* attach to line on the left */
+    top: 0;
+    transform: none;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+  }
+}
+
+    /* Tablet media query - refined */
+    @media (min-width: 550px) and (max-width: 1025px) {
+      .container {
+        padding: 0 15px;
+      }
+      .top-bar {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+      }
+      header#site-header .header-content {
+        padding: 14px 30px;
+        gap: 15px;
+      }
+      header#site-header.sticky .header-content {
+        padding: 10px 25px;
+      }
+     header#site-header .logo img {
+        width: 125px;
+      }
+      header#site-header.sticky .logo img {
+        width: 125px;
+      }
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+      nav ul {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 100vh;
+        background: var(--brand-dark);
+        padding: 80px 30px 30px;
+        gap: 25px;
+        align-items: flex-start;
+        transform: translateX(100%);
+        z-index: 1200;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+      }
+      nav ul.active {
+        transform: translateX(0);
+      }
+      .menu-close {
+        display: block;
+      }
+      .cta-quote {
+        display: none;
+      }
+      .hero-slider {
+        height: 55vh;
+        min-height: 350px;
+      }
+      .slide-content {
+        padding: 30px;
+      }
+      .slide-text {
+        max-width: 70%;
+      }
+      .slide-text h1 {
+        font-size: 2.2rem;
+      }
+      .slide-text p {
+        font-size: 1rem;
+      }
+      .slide-image {
+        width: 30%;
+        max-height: 250px;
+      }
+      .services {
+        padding: 60px 0;
+      }
+      .services h2 {
+        font-size: 2rem;
+      }
+      .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+      .testimonials {
+        padding: 60px 0;
+      }
+      .testimonials h2 {
+        font-size: 1.8rem;
+      }
+      .testimonial-carousel {
+        max-width: 700px;
+      }
+      .section-content {
+        flex-direction: row;
+        gap: 20px;
+        padding: 50px 0;
+      }
+      .section-image {
+        max-width: 50%;
+      }
+      .section-text h2 {
+        font-size: 1.6rem;
+      }
+      .blog {
+        padding: 50px 0;
+      }
+      .blog h2 {
+        font-size: 1.8rem;
+      }
+      .blog-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .tracking-form {
+        max-width: 600px;
+        padding: 20px;
+      }
+      .promo-banner {
+        padding: 20px 30px;
+        gap: 20px;
+      }
+      .promo-left {
+        flex: 0 0 200px;
+      }
+      .promo-left img {
+        height: 140px;
+      }
+      .promo-right h3 {
+        font-size: 1.3rem;
+      }
+      .stats-section {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 25px;
+        padding: 35px 25px;
+      }
+      .stat-number {
+        font-size: 2.2rem;
+      }
+      .cta-bg-section {
+        padding: 18px;
+        gap: 15px;
+      }
+      .eg-footer {
+        padding: 35px 20px;
+      }
+      .eg-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+      .eg-col.eg-brand, .eg-col.eg-subscribe {
+        grid-column: span 2;
+      }
+    }
+
+    /* Float animation for particles */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+
+    .particle {
+      animation: float 10s ease-in-out infinite;
+    }
+    /* --------- About + Timeline: laptops / small desktops (550px–1025px) — refined --------- */
+@media (min-width: 550px) and (max-width: 1025px) {
+  .about {
+    padding: 88px 36px;
+  }
+
+  .about h2 {
+    font-size: 2.6rem;
+    margin-bottom: 28px;
+  }
+
+  .about p {
+    font-size: 1.05rem;
+    max-width: 760px;
+    margin: 0 auto 36px;
+  }
+
+  .timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 12px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: #e6e6e6;
+    z-index: 1;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 44px;
+    min-height: 140px;
+    padding: 12px 0;
+  }
+
+  /* alternate sides */
+  .timeline-item:nth-child(odd)  { flex-direction: row; }
+  .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+
+  .timeline-content {
+    width: 46%;
+    background: #f8f9fa;
+    padding: 20px 22px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+    transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s;
+    opacity: 0;
+    transform: translateY(10px);
+    z-index: 2;
+  }
+
+  /* staggered slide-in from left/right for a crisp laptop feel */
+  .timeline-item:nth-child(odd)  .timeline-content { animation: slideInFromLeft 560ms ease-out 120ms forwards; }
+  .timeline-item:nth-child(even) .timeline-content { animation: slideInFromRight 560ms ease-out 180ms forwards; }
+
+  .timeline-content:hover,
+  .timeline-content:focus {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(2,6,23,0.12);
+    outline: none;
+  }
+
+  .timeline-year {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    background: var(--brand-dark);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    z-index: 3;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    white-space: nowrap;
+  }
+
+  /* comfortable text sizing inside cards */
+  .timeline-content h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .timeline-content p  { font-size: 0.98rem; margin: 0; line-height: 1.5; color: #333; }
+
+  /* reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-content { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+  }
+
+  /* keyframes scoped to this breakpoint */
+  @keyframes slideInFromLeft {
+    0%   { transform: translateX(-24px) translateY(8px); opacity: 0; }
+    60%  { transform: translateX(6px)  translateY(-4px); opacity: .8; }
+    100% { transform: translateX(0)   translateY(0);  opacity: 1; }
+  }
+  @keyframes slideInFromRight {
+    0%   { transform: translateX(24px) translateY(8px); opacity: 0; }
+    60%  { transform: translateX(-6px) translateY(-4px); opacity: .8; }
+    100% { transform: translateX(0)   translateY(0);  opacity: 1; }
+  }
+}
+
+  </style>
+</head>
+<body>
+ <div class="top-bar">
+  <div class="top-left">Complete shipping solutions from the USA to Nigeria & West Africa</div>
+  <div class="top-right">Have questions? <a href="mailto:info@eeroglobal.com">info@eeroglobal.com</a> • <a href="tel:+19295032244">+1 (929) 503-2244</a></div>
+</div>
+
+<section class="hero-slider" aria-label="Hero slider">
+  <div id="particles" aria-hidden="true"></div>
+<style>
+/* ------------------ Mobile / Phone media query - refined ------------------ */
+@media (min-width:321px) and (max-width:540px){
+.container{padding:0 15px}
+.top-bar{flex-direction:column;text-align:center;padding:8px 15px;font-size:0.85rem;gap:5px}
+header#site-header .header-content{padding:12px 15px;gap:10px}
+header#site-header.sticky .header-content{padding:8px 15px}
+.logo img{width:60px}
+header#site-header.sticky .logo img{width:50px}
+
+
+.menu-toggle{display:block;margin-left:auto}
+nav ul{display:flex;flex-direction:column;position:fixed;top:0;right:0;width:280px;max-width:80vw;height:100vh;background:var(--brand-dark);color:#fff;padding:80px 20px 20px;gap:20px;align-items:flex-start;transform:translateX(100%);z-index:1300;box-shadow:-5px 0 15px rgba(0,0,0,0.25);transition:transform 260ms cubic-bezier(.2,.9,.3,1)}
+nav ul.active{transform:translateX(0)}
+
+
+.menu-close{display:block;position:absolute;top:14px;right:16px;color:#fff}
+
+
+.cta-quote{display:none}
+
+
+/* hero adjustments for a better mobile read */
+.hero-slider{min-height:50vh}
+.slide{min-height:50vh}
+.slide-content{padding:20px 15px;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.slide-text{max-width:100%;width:100%}
+.slide-text h1{font-size:1.8rem}
+.slide-text p{font-size:0.95rem}
+.slide-button{padding:10px 18px}
+.slide-image{display:none}
+.dots{bottom:10px;gap:6px}
+.dot{width:10px;height:10px}
+
+
+/* overlay when menu is open (for easy closing) */
+.nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);opacity:0;pointer-events:none;transition:opacity 180ms ease;z-index:1200}
+.nav-overlay.active{opacity:1;pointer-events:auto}
+}
+
+
+/* small improvement for accessibility focus states */
+a:focus, button:focus{outline:3px solid rgba(11,114,255,0.15);outline-offset:3px}
+
+
+</style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* -------------------- Header sentinel & spacer -------------------- */
+      const header = document.getElementById('site-header');
+      const spacer = document.getElementById('header-spacer');
+      const sentinel = document.getElementById('header-sentinel');
+
+      if (header && spacer && sentinel) {
+        function setSpacerHeight() {
+          // When sticky, use the header's current computed height.
+          if (header.classList.contains('sticky')) {
+            spacer.style.height = header.getBoundingClientRect().height + 'px';
+          } else {
+            spacer.style.height = '0px';
+          }
+        }
+
+        // IntersectionObserver to toggle sticky quickly when sentinel leaves viewport
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              header.classList.remove('sticky');
+            } else {
+              header.classList.add('sticky');
+            }
+            // update spacer after class toggles
+            setSpacerHeight();
+          });
+        }, {root:null,threshold:0,rootMargin:'0px 0px 0px 0px'});
+
+        // observe
+        observer.observe(sentinel);
+        window.addEventListener('resize', setSpacerHeight);
+        // initial call in case page loaded mid-scroll
+        setSpacerHeight();
+      }
+
+      /* -------------------- Mobile nav toggle & behavior -------------------- */
+      const menuToggle = document.getElementById('menuToggle');
+      const menuClose = document.getElementById('menuClose');
+      const navMenu = document.getElementById('navMenu');
+      const navOverlay = document.getElementById('navOverlay');
+
+      function openMenu() {
+        navMenu.classList.add('active');
+        navOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        menuToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeMenu() {
+        navMenu.classList.remove('active');
+        navOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // Toggle behavior: if open close, otherwise open
+          if (navMenu.classList.contains('active')) closeMenu(); else openMenu();
+        });
+      }
+
+      if (menuClose) menuClose.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); });
+      if (navOverlay) navOverlay.addEventListener('click', closeMenu);
+
+      // close menu when clicking any link in the nav (improves UX)
+      if (navMenu) {
+        navMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => closeMenu());
+        });
+      }
+
+      // close with Escape key
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+      // close menu automatically when resizing to desktop widths
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 540 && navMenu.classList.contains('active')) {
+          closeMenu();
+        }
+      });
+
+      // close if clicking outside the nav (adds robustness for older browsers)
+      document.addEventListener('click', (e) => {
+        if (navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && e.target !== menuToggle) {
+          closeMenu();
+        }
+      });
+
+      /* Accessibility improvement: ensure the close button is focusable and announced */
+      if (menuClose) {
+        menuClose.setAttribute('role','button');
+        menuClose.setAttribute('tabindex','0');
+        menuClose.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeMenu(); } });
+      }
+
+      // Small helper for debugging — remove in production
+      // console.log('Header, sentinel and mobile nav initialized');
+    });
+  </script>
+
+<header id="site-header" class="hero-header" aria-label="Site header">
+<div class="container header-content">
+<div class="logo" aria-label="EERO Global logo">
+<img src="images/WhatsApp_Image_2025-09-19_at_08.34.46_37fe427d-removebg-preview.png" alt="EERO Global logo"/>
+</div>
+
+
+<nav aria-label="Main navigation">
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+<ul id="navMenu">
+<div class="menu-close" id="menuClose" aria-hidden="false">×</div>
+<li><a href="#about">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#testimonials">About us</a></li>
+<li><a href="#blog">Contact</a></li>
+</ul>
+</nav>
+
+
+<div class="cta-quote">Get a Quote</div>
+</div>
+</header>
+
+
+<!-- sentinel watched
+
+<!-- sentinel watched by IntersectionObserver — placed immediately after header -->
+<div id="header-sentinel" aria-hidden="true"></div>
+
+<!-- spacer prevents content jump when header becomes fixed -->
+<div id="header-spacer" class="header-spacer" aria-hidden="true"></div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+  const header = document.getElementById('site-header');
+  const spacer = document.getElementById('header-spacer');
+  const sentinel = document.getElementById('header-sentinel');
+
+  if (!header || !spacer || !sentinel) return;
+
+  // function to set spacer height to match sticky header height
+  function setSpacerHeight() {
+    // use the computed height of the header when fixed (approx)
+    // pick the final sticky height you want — here 68px (tweak if needed)
+    const stickyHeight = 68;
+    spacer.style.height = header.classList.contains('sticky') ? stickyHeight + 'px' : '0px';
+  }
+  setSpacerHeight();
+  window.addEventListener('resize', setSpacerHeight);
+
+  // Observer options: we want to detect when the sentinel crosses the top of the viewport
+  // rootMargin: '-1px 0px 0px 0px' can help ensure immediate toggle; keep threshold 0
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // sentinel visible → header is still in-page (transparent)
+        header.classList.remove('sticky');
+        spacer.classList.remove('active');
+        spacer.style.height = '0px';
+      } else {
+        // sentinel not visible → header scrolled past top → make it sticky immediately
+        header.classList.add('sticky');
+        spacer.classList.add('active');
+        // set spacer to sticky header height to prevent jump
+        spacer.style.height = '68px';
+      }
+    });
+  }, {
+    root: null,
+    threshold: 0,
+    rootMargin: '0px 0px 0px 0px'
+  });
+
+  // Start observing the sentinel (immediately toggles when header passes top)
+  observer.observe(sentinel);
+});
+
+</script>
+
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="Air & Sea Freight" aria-hidden="false" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1900');background-size:cover;background-position:center;">
+      <div class="container slide-content">
+        <div class="slide-text">
+          <h1>Air & Sea Freight — Fast, Secure, Trusted</h1>
+          <p>Experience fast and reliable freight services tailored for urgent and bulk shipments — transit times from 3 days to 2 weeks with 24/7 support and end-to-end tracking.</p>
+          <a class="slide-button" href="#services">Explore Services</a>
+        </div>
+      
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="Barrel and Pallet Shipping" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?auto=format&fit=crop&w=1900');background-size:cover;background-position:center;">
+      <div class="container slide-content">
+        <div class="slide-text">
+          <h1>Barrel & Pallet Shipping — Consolidation that Saves</h1>
+          <p>Consolidation options that reduce your shipping rates while maintaining high standards of care, efficiency and security throughout the process.</p>
+          <a class="slide-button" href="#services">See Rates</a>
+        </div>
+     
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="Door to Door" aria-hidden="true" style="background-image:url('images/download.jpeg');background-size:cover;background-position:center;">
+      <div class="container slide-content">
+        <div class="slide-text">
+          <h1>Door-to-Door Delivery — Hassle-free</h1>
+          <p>Pickup, customs clearance and final delivery — insured, tracked and supported by our expert team every step of the way.</p>
+          <a class="slide-button" href="#contact">Contact Sales</a>
+        </div>
+    
+      </div>
+    </div>
+    <div class="dots" role="tablist" aria-label="Hero navigation">
+      <button class="dot" role="tab" aria-pressed="true" aria-label="Slide 1"></button>
+      <button class="dot" role="tab" aria-pressed="false" aria-label="Slide 2"></button>
+      <button class="dot" role="tab" aria-pressed="false" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+
+  <section class="services" id="services" aria-labelledby="servicesHeading">
+    <div class="container">
+      <h2 id="servicesHeading">We Offer Different Shipping Services</h2>
+      <p style="text-align:center; max-width:800px; margin:0 auto 34px; font-size:1.05rem; color:#5a6c7d;">We provide various solutions for all your shipping and logistics needs — tailored for individuals and businesses. Choose the level of service that fits your timeline and budget.</p>
+      <div class="services-grid">
+        <article class="service-item" aria-labelledby="s1">
+          <div class="service-inner">
+            <div class="service-front">
+              <svg class="service-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M6.428 1.151C6.708.591 7.213 0 8 0s1.292.592 1.572 1.151C9.861 1.73 10 2.431 10 3v3.691l5.17 2.585a1.5 1.5 0 0 1 .83 1.342V12a.5.5 0 0 1-.582.493l-5.507-.918-.375 2.253 1.318 1.318A.5.5 0 0 1 10.5 16h-5a.5.5 0 0 1-.354-.854l1.319-1.318-.376-2.253-5.507.918A.5.5 0 0 1 0 12v-1.382a1.5 1.5 0 0 1 .83-1.342L6 6.691V3c0-.568.14-1.271.428-1.849m.894.448C7.111 2.02 7 2.569 7 3v4a.5.5 0 0 1-.276.447l-5.448 2.724a.5.5 0 0 0-.276.447v.792l5.418-.903a.5.5 0 0 1 .575.41l.5 3a.5.5 0 0 1-.14.437L6.708 15h2.586l-.647-.646a.5.5 0 0 1-.14-.436l.5-3a.5.5 0 0 1 .576-.411L15 11.41v-.792a.5.5 0 0 0-.276-.447L9.276 7.447A.5.5 0 0 1 9 7V3c0-.432-.11-.979-.322-1.401C8.458 1.159 8.213 1 8 1s-.458.158-.678.599"/>
+</svg>
+              <h3 id="s1">Air & Sea Freight</h3>
+              <p>Fast, tracked freight for urgent shipments. Expect reliable transit from 3 days to 2 weeks depending on route and customs.</p>
+           
+            </div>
+            <div class="service-back">
+              <p>From online cargo tracking to dedicated customer service, we partner with major airlines for global coverage and fast transits.</p>
+            </div>
+          </div>
+        </article>
+        <article class="service-item" aria-labelledby="s2">
+          <div class="service-inner">
+            <div class="service-front">
+              <svg class="service-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 24 24"><path d="M4 18H20V13H22V20H2V13H4V18ZM15 3L12 .175 9 3V14H3C3 15.105 3.895 16 5 16H19C20.105 16 21 15.105 21 14H15V3Z"/></svg>
+              <h3 id="s2">Barrel & Pallet Shipping</h3>
+              <p>Cost-effective bulk shipping (pallets, barrels, oversized packages) with consolidation options to lower your rates.</p>
+            
+            </div>
+            <div class="service-back">
+              <p>Full container loads, LCL, RORO and specialized bulk transport with competitive rates and trusted carriers.</p>
+            </div>
+          </div>
+        </article>
+        <article class="service-item" aria-labelledby="s5">
+          <div class="service-inner">
+            <div class="service-front">
+              <svg class="service-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048 0.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/>
+</svg>
+              <h3 id="s5">Door-to-Door Delivery</h3>
+              <p>We manage pickup, customs clearance and final delivery to your doorstep — a true door-to-door experience.</p>
+          
+            </div>
+            <div class="service-back">
+              <p>Documentation, duties and compliance support to avoid delays and fines during border crossings.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div style="text-align:center; margin-top:40px;">
+        <a href="#services" class="service-button" style="font-size:1.1rem; padding:14px 28px;">VIEW ALL OUR SERVICES</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container promo-banner" aria-label="Promotional banner">
+    <div class="promo-left"><img src="images/Efficient Cargo & Customs Clearance Services by Alusood.jpeg" alt="Door-to-door shipping illustration"/></div>
+    <div class="promo-right">
+      <h3>A Shipping Company That You Can Trust</h3>
+      <p>Convenience at your doorstep. No more stress with terminal pickups or customs confusion. With our door-to-door delivery, we handle everything — from pickup in the USA to delivery to your recipient in Nigeria.</p>
+      <ul style="margin:0 0 16px; padding-left:20px; color:rgba(255,255,255,0.9);">
+        <li>Pickup from your home or business location</li>
+        <li>Delivery straight to your recipient's address</li>
+        <li>Tracking & 24/7 support until delivery is complete</li>
+      </ul>
+      <a class="promo-cta" href="#services">GET STARTED NOW</a>
+    </div>
+  </section>
+
+  <section class="container stats-section" aria-label="Company metrics">
+    <div class="stat-item" aria-hidden="false"><span class="stat-number" data-target="100">0</span><span class="stat-label">Years</span></div>
+    <div class="stat-item" aria-hidden="false"><span class="stat-number" data-target="150">0</span><span class="stat-label">Countries</span></div>
+    <div class="stat-item" aria-hidden="false"><span class="stat-number" data-target="2000">0</span><span class="stat-label">Satisfied Clients</span></div>
+  </section>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll(".stat-number");
+
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute("data-target");
+        const current = +counter.innerText;
+        const increment = Math.ceil(target / 200); // adjust speed here
+
+        if (current < target) {
+          counter.innerText = current + increment > target ? target : current + increment;
+          requestAnimationFrame(updateCount);
+        } else {
+          counter.innerText = target;
+        }
+      };
+
+      updateCount();
+    });
+  });
+</script>
+
+
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2>What People Say About Us</h2>
+      <p style="text-align:center; max-width:800px; margin:0 auto 28px; font-size:1.05rem; color:#5a6c7d;">We are a client-centric company — here's what some of our customers say after using EERO Global.</p>
+      <div class="testimonial-carousel" aria-live="polite">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial"><div class="stars" aria-hidden>★★★★★</div><blockquote>"Just like Eero promised — my shipment arrived within the two week window and everything was intact."</blockquote><cite>Peter O.<br/><small>Realtor</small></cite></div>
+          <div class="testimonial"><div class="stars" aria-hidden>★★★★★</div><blockquote>"Everything arrived as scheduled — excellent communication from pickup through delivery. Highly recommend."</blockquote><cite>James<br/><small>Founder, Gym House</small></cite></div>
+          <div class="testimonial"><div class="stars" aria-hidden>★★★★★</div><blockquote>"This is our second time using EERO Global — both shipments were smooth and professionally handled."</blockquote><cite>Mrs. Ikpetu<br/><small>Hair Stylist</small></cite></div>
+          <div class="testimonial"><div class="stars" aria-hidden>★★★★★</div><blockquote>Our commitment to you and your shipment is absolute. You have my words that EERO GLOBAL will always put your interest first.</blockquote><cite>Biola Davies</cite></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>We make shipping seamless and reliable by combining over 8 years cross-border experience with excellent client service policy.</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-content">
+                        <h3>Founded</h3>
+                        <p>EERO Global was established with a vision to revolutionize international logistics.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-content">
+                        <h3>Expanded Services</h3>
+                        <p>Added air freight and customs clearance to our portfolio.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-content">
+                        <h3>Global Partnerships</h3>
+                        <p>Formed alliances with major carriers and ports worldwide.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h3>Digital Transformation</h3>
+                        <p>Launched advanced tracking and online quoting systems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+  <section class="why-choose-us">
+    <div class="container section-content">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900" alt="Team discussing logistics" class="section-image"/>
+      <div class="section-text">
+        <h2>Efficient Logistics for Businesses</h2>
+        <p>Our commercial shipping services are tailored to support small, medium and large businesses with bulk & regular shipments.</p>
+        <ul style="margin:12px 0; padding-left:20px; color:#5a6c7d;">
+          <li>Wholesale & retail sourcing support</li>
+          <li>Consolidated shipping at reduced costs</li>
+          <li>Customized solutions for importers & exporters</li>
+        </ul>
+        <a href="#contact" class="section-button">PARTNER WITH US TODAY</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog" id="blog">
+    <div class="container">
+      <h2>Latest Blog Posts</h2>
+      <div class="blog-grid">
+        <article class="blog-card"><div class="blog-image" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900')"></div><div class="blog-content"><h3>Top Tips for International Shipping</h3><p>Learn how to avoid common pitfalls and ensure smooth deliveries.</p></div></article>
+        <article class="blog-card"><div class="blog-image" style="background-image:url('images/0264da5e-32af-43ff-a2ad-a1774aa20129.jpeg')"></div><div class="blog-content"><h3>Understanding Customs Regulations</h3><p>A guide to navigating international trade laws.</p></div></article>
+        <article class="blog-card"><div class="blog-image" style="background-image:url('https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?auto=format&fit=crop&w=900')"></div><div class="blog-content"><h3>The Future of Logistics</h3><p>Trends shaping the shipping industry in 2025 and beyond.</p></div></article>
+      </div>
+    </div>
+  </section>
+<!-- CTA bar: background only -->
+<style>
+  .cta-bg-section {
+    --pad: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-radius: 10px;
+    padding: var(--pad);
+    background: #f8fcff; /* matched to theme, light blueish white */
+    box-shadow: 0 8px 20px rgba(2,6,23,0.04);
+    margin: 28px 0;
+  }
+
+  .cta-bg-left {
+    max-width: 72%;
+    min-width: 0;
+  }
+  .cta-bg-left h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.05rem;
+    color: var(--brand, #212F3D);
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .cta-bg-left p {
+    margin: 0;
+    color: #16323a;
+    opacity: 0.9;
+    font-size: 0.97rem;
+    line-height: 1.4;
+  }
+
+  .cta-bg-action {
+    flex: 0 0 auto;
+  }
+  .ship-now {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--accent, #FFCC00);
+    color: var(--brand);
+    font-weight: 800;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(2,6,23,0.12);
+    transition: transform .14s ease, box-shadow .14s ease, background 0.3s ease;
+    font-size: 0.95rem;
+  }
+  .ship-now:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(2,6,23,0.14); background:#e6b800; }
+
+  @media (max-width: 620px){
+    .cta-bg-section {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 16px;
+      gap: 12px;
+    }
+    .cta-bg-left { max-width: 100%; }
+    .cta-bg-action { display: flex; justify-content: flex-end; }
+    .ship-now { width: 100%; }
+  }
+</style>
+ <!-- CTA background only -->
+    <section class="cta-bg-section reveal" aria-labelledby="shipNowLabel">
+      <div class="cta-bg-left">
+        <h3 id="shipNowLabel">Seamless Shipping</h3>
+        <p>Fast shipping routes (USA → Nigeria). Door-to-Door and port-to-port delivery options. Professional handling of customs & documentation on goods.</p>
+      </div>
+      <div class="cta-bg-action"><a href="#contact" class="ship-now" role="button" aria-label="Ship now">GET STARTED NOW</a></div>
+    </section>
+<footer id="contact" class="eg-footer">
+  <div class="eg-inner">
+    <div class="eg-grid">
+      <!-- Brand / Contact -->
+      <div class="eg-col eg-brand">
+        <h3>EERO Global</h3>
+        <p class="eg-desc">Reliable shipping from the USA to Nigeria &amp; West Africa.</p>
+        <address class="eg-contact">
+          <div>Phone: <a href="tel:+19295032244">+1 (929) 503-2244</a></div>
+          <div>Email: <a href="mailto:info@eeroglobal.com">info@eeroglobal.com</a></div>
+          <div>Address: 490 South 19th St, Newark, NJ 07103</div>
+        </address>
+      </div>
+
+      <!-- Services -->
+      <div class="eg-col eg-services">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Air &amp; Sea Freight</a></li>
+          <li><a href="#services">Door-to-Door Delivery</a></li>
+          <li><a href="#services">Barrel &amp; Pallet</a></li>
+          <li><a href="#services">Personal Shopping</a></li>
+          <li><a href="#services">Commercial Shopping</a></li>
+          <li><a href="#services">Customs Clearance</a></li>
+        </ul>
+      </div>
+
+      <!-- Subscribe + Socials -->
+      <div class="eg-col eg-subscribe">
+        <h4>Subscribe</h4>
+        <p class="small">Get occasional tips &amp; rate notices.</p>
+        <form class="eg-form" onsubmit="event.preventDefault();alert('Thanks — subscription demo');">
+          <input type="email" placeholder="Your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+         <div class="eg-follow">
+          <div class="follow-label">Follow us</div>
+          <div class="socials" role="list">
+            <a class="social" href="#" role="listitem" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.06 5.66 21.14 10.44 21.95v-6.96H7.9v-2.86h2.54V9.4c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.62.77-1.62 1.56v1.88h2.76l-.44 2.86h-2.32V21.95C18.34 21.14 22 17.06 22 12.07z" fill="currentColor"/></svg>
+            </a>
+            <a class="social" href="#" role="listitem" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" fill="none"/><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            </a>
+            <a class="social" href="#" role="listitem" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor" fill="none"/><path d="M7.5 10.5v6M7.5 8.5v0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11.5 16.5V11c0-1.5 1.2-2 2.2-2 1.1 0 2.3.6 2.3 2.3v5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="eg-col eg-quick">
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">service</a></li>
+          <li><a href="#">contact</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Legal row -->
+    <div class="eg-legal">
+      <div>© 2025 EERO GLOBAL SERVICES — All Rights Reserved.</div>
+      <div class="eg-legal-links">
+        <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="https://www.eeroglobal.com">eeroglobal.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .eg-footer {background:#02121a;color:#eaf7f8;padding:44px 18px;font-family:Inter, sans-serif;}
+  .eg-inner {max-width:1180px;margin:0 auto;}
+  .eg-grid {display:grid;grid-template-columns:280px 1fr 340px 220px;gap:28px;}
+  .eg-col h3, .eg-col h4 {margin:0 0 10px;color:#fff;}
+  .eg-desc {margin:0 0 12px;color:rgba(255,255,255,0.78);}
+  .eg-contact div {margin:6px 0;}
+  .eg-contact a {color:#ffd166;text-decoration:none;}
+  .eg-services ul, .eg-quick ul {list-style:none;padding:0;margin:0;}
+  .eg-services li, .eg-quick li {margin:6px 0;}
+  .eg-services a, .eg-quick a {color:rgba(255,255,255,0.78);text-decoration:none;}
+  .eg-services a:hover, .eg-quick a:hover {color:#ffd166;text-decoration:underline;}
+  .eg-form {display:flex;gap:8px;margin-top:6px;}
+  .eg-form input {flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf7f8;}
+  .eg-form button {padding:10px 14px;border-radius:8px;border:none;background:#ffd166;color:#0b7189;font-weight:700;cursor:pointer;}
+  .follow-label {font-size:0.95rem;color:rgba(255,255,255,0.78);margin-top:12px;margin-bottom:6px;}
+  .socials {display:flex;gap:8px;}
+  .social {display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:rgba(255,255,255,0.05);color:#eaf7f8;text-decoration:none;font-weight:700;font-size:0.8rem;border-radius:6px;text-align:center;line-height:32px;}
+  .eg-legal {margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;flex-wrap:wrap;color:rgba(255,255,255,0.6);font-size:0.95rem;}
+  .eg-legal-links a {color:rgba(255,255,255,0.78);text-decoration:none;margin:0 6px;}
+  .eg-legal-links a:hover {color:#ffd166;}
+  @media (max-width:1000px){.eg-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:640px){.eg-grid{grid-template-columns:1fr;gap:18px;}.eg-form{flex-direction:column;}.eg-form button{width:100%;}}
+</style>
+
+  <script>
+    const qs = s => document.querySelector(s);
+    const qsa = s => document.querySelectorAll(s);
+
+    (function(){
+      const slides = Array.from(qsa('.hero-slider .slide'));
+      const dots = Array.from(qsa('.dot'));
+      let idx = 0;
+      let autoplay;
+
+      function show(i){
+        slides.forEach((sl, j) => sl.setAttribute('aria-hidden', j===i? 'false' : 'true'));
+        dots.forEach((d, j) => d.setAttribute('aria-pressed', j===i? 'true' : 'false'));
+        idx = i;
+      }
+
+      function next(){ show((idx+1) % slides.length); }
+      dots.forEach((dot,i)=>dot.addEventListener('click', ()=>{ show(i); resetAutoplay(); }));
+
+      function resetAutoplay(){ clearInterval(autoplay); autoplay = setInterval(next,5000); }
+      show(0);
+      autoplay = setInterval(next,5000);
+
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'ArrowLeft') show((idx-1+slides.length)%slides.length);
+        if(e.key === 'ArrowRight') show((idx+1)%slides.length);
+      });
+    })();
+
+    (function(){
+      const track = qs('#testimonialTrack');
+      const items = track.children.length;
+      let pos = 0;
+      function nextTestimonial(){ pos = (pos+1) % items; track.style.transform = `translateX(-${pos*100}%)`; }
+      setInterval(nextTestimonial, 4000);
+    })();
+
+    (function(){
+      const container = qs('#particles');
+      if(!container) return;
+      const max = 28;
+      for(let i=0;i<max;i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.round(Math.random()*10)+4;
+        p.style.width = p.style.height = size+'px';
+        p.style.left = Math.random()*100 + '%';
+        p.style.top = Math.random()*100 + '%';
+        p.style.opacity = (Math.random()*0.45 + 0.2).toFixed(2);
+        p.style.transform = `translateY(${Math.random()*40}px)`;
+        container.appendChild(p);
+      }
+    })();
+
+    (function(){
+      const form = qs('#trackingForm');
+      const btn = qs('#trackBtn');
+      const fill = qs('#progressFill');
+      const input = qs('#trackingNumber');
+      if(form){
+        form.addEventListener('submit', (e)=>e.preventDefault());
+      }
+      if(btn){
+        btn.addEventListener('click', (ev)=>{
+          ev.preventDefault();
+          if(!input.value.trim()){
+            input.focus();
+            input.style.boxShadow = '0 0 0 3px rgba(255,107,97,0.12)';
+            setTimeout(()=> input.style.boxShadow='none',900);
+            return;
+          }
+          form.classList.add('active');
+          fill.style.width = '0%';
+          setTimeout(()=> fill.style.width='45%', 80);
+          setTimeout(()=> fill.style.width='70%', 700);
+          setTimeout(()=> fill.style.width='100%', 1400);
+          setTimeout(()=> form.classList.remove('active'), 2200);
+        });
+      }
+    })();
+
+    (function(){
+      qsa('.faq-question').forEach(q=>{
+        q.addEventListener('click', ()=>{
+          const item = q.parentElement; item.classList.toggle('active');
+        });
+      });
+    })();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function(){ if(!('remove' in Element.prototype)) Element.prototype.remove = function(){ this.parentNode && this.parentNode.removeChild(this) } })();
+
+    (function(){
+      const items = document.querySelectorAll('.stat-number');
+      function animate(el, target){
+        const duration = 1400; const start = 0; const startTime = performance.now();
+        function tick(now){
+          const elapsed = now - startTime; const pct = Math.min(elapsed / duration, 1);
+          const val = Math.floor(start + (target - start) * easeOutCubic(pct));
+          el.textContent = val.toLocaleString();
+          if(pct < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+      function onVisible(entries){
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            const num = entry.target;
+            const target = parseInt(num.getAttribute('data-target')) || 0;
+            if(!num.dataset.started){ animate(num, target); num.dataset.started = '1'; }
+          }
+        });
+      }
+      const obs = new IntersectionObserver(onVisible,{threshold:0.5});
+      items.forEach(i=>obs.observe(i));
+    })();
+
+  </script>
+</body>
+</html>
